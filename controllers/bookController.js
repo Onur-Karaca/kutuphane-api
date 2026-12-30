@@ -40,6 +40,23 @@ class BookController {
         }
         return res.status(201).json(result.book);
     }
+    updateBook(req, res) {
+
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id) || id <= 0) {
+        return res.status(400).json({error: "Gecersiz ID"});
+    }
+
+    const result = bookService.updateBook(id, req.body);
+
+    if (result.error) {
+        return res.status(400).json(result);
+    }
+    if (!result.book) {
+        return res.status(404).json({error: "Kitap bulunamadi"});
+    }
+    return res.status(200).json(result.book);
+}
 
 
 }

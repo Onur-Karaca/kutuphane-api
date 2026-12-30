@@ -11,6 +11,7 @@ router.get("/", bookController.getAllBooks);
 router.get("/:id", bookController.getBookById);
 //callback mantığında 
 router.post("/", bookController.createBook);
-//
+// post geldiğinde controller --> create
+router.put("/:id", bookController.updateBook);
 
 export default router;
