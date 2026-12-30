@@ -31,6 +31,17 @@ class BookController {
 
         return res.status(200).json(book);
     }
+    createBook(req, res) {
+
+        const result = bookService.createBook(req.body);
+
+        if (result.error) {
+            return res.status(400).json(result);
+        }
+        return res.status(201).json(result.book);
+    }
+
+
 }
 
 const bookController = new BookController();

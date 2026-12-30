@@ -8,7 +8,17 @@ class BookRepository {
 
     getAllBooks() {
 
+
         return this.books;
+    }
+
+    createBook(book) {
+
+        const newBook = Object.assign({}, book, {id: this.nextId});
+            this.nextId++;
+            this.books.push(newBook);
+            //repo --> this.book
+                return newBook;
     }
 
     getBookById(id) {

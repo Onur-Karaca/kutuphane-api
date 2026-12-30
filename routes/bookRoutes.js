@@ -10,5 +10,7 @@ router.get("/", bookController.getAllBooks);
 // fonksiyonu çalıştırır ve req, res parametrelerini göndeerir
 router.get("/:id", bookController.getBookById);
 //callback mantığında 
+router.post("/", bookController.createBook);
+//
 
 export default router;
