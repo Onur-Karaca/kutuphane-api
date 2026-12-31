@@ -1,0 +1,12 @@
+{
+  "books": [
+    {
+      "title": "1984",
+      "author": "George Orwell",
+      "tür": "Distopya",
+      "isAvailable": true,
+      "id": 1
+    }
+  ],
+  "nextId": 2
+}
