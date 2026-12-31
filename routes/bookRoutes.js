@@ -13,5 +13,8 @@ router.get("/:id", bookController.getBookById);
 router.post("/", bookController.createBook);
 // post geldiğinde controller --> create
 router.put("/:id", bookController.updateBook);
+//güncelleme yapmak için router bağlantısı
+router.delete("/:id", bookController.deleteBook);
+// id ile silme işlemi yapıyoruz
 
 export default router;

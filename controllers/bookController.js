@@ -56,8 +56,21 @@ class BookController {
         return res.status(404).json({error: "Kitap bulunamadi"});
     }
     return res.status(200).json(result.book);
-}
 
+}
+    deleteBook(req, res) {
+        const id = Number(req.params.id);
+
+        if (!Number.isInteger(id) || id <= 0) {
+            return res.status(400).json({error: "Gecersiz ID"});
+        }
+        const result = bookService.deleteBook(id);
+
+        if (!result) {
+            return res.status(404).json({error: "kitap bulunamadi"});
+        }
+        return res.status(204).send();
+    }
 
 }
 

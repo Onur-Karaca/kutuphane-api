@@ -36,6 +36,15 @@ class BookRepository {
         return book;
     }
 
+    deleteBook(id) {
+        const index = this.books.findIndex((book) => book.id === id);
+        if(index === -1) {
+            return false;
+        }
+        this.books.splice(index, 1);
+            return true;
+    }
+
 
 
     getBookById(id) {

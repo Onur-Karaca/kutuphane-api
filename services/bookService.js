@@ -75,6 +75,10 @@ class BookService {
 
         return {book: result};
     }
+    deleteBook(id) {
+        return bookRepository.deleteBook(id)
+        //bir kitap verilerini silmemiz için id'sini bilmemiz yeterli
+    }
 }
 
 const bookService = new BookService();
