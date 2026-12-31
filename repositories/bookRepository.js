@@ -1,10 +1,27 @@
+import fs from "fs";
+
+const filePath = new URL("../data/books.json", import.meta.url);
+
+
 class BookRepository {
 
     constructor() {
         
-        this.books = [];
-        this.nextId = 1;
+    const data = fs.readFileSync(filePath, "utf8");
+    const result = JSON.parse(data);
+
+    this.books = result.books;  //ai
+    this.nextId = result.nextId;
     }
+    saveBooks() {
+
+    const data = {
+        books: this.books,
+        nextId: this.nextId
+    };
+
+    fs.writeFileSync(filePath, JSON.stringify(data, null, 2));
+    }   //ai bunlara daha sonra bakılıcak 
 
     getAllBooks() {
 
@@ -17,6 +34,8 @@ class BookRepository {
         const newBook = Object.assign({}, book, {id: this.nextId});
             this.nextId++;
             this.books.push(newBook);
+
+            this.saveBooks();
             //repo --> this.book
                 return newBook;
     }
@@ -33,6 +52,8 @@ class BookRepository {
         }
         Object.assign(book, changes);
         // booktan değiştirilicek nesne -- changes kullanıcıdan gelen yeni bilgi
+        this.saveBooks();
+        
         return book;
     }
 
@@ -42,6 +63,9 @@ class BookRepository {
             return false;
         }
         this.books.splice(index, 1);
+
+        this.saveBooks();
+        
             return true;
     }
 

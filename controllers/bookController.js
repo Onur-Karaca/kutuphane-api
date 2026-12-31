@@ -4,9 +4,16 @@ class BookController {
 
     getAllBooks(req, res) {
 
-        const books = bookService.getAllBooks();
+        const author = req.query.author; // Url yazar bilgisi
+        const tür = req.query.tür; // Url tür bilgisi
+        // yazar ve tür parametrelerini url den aldık 
+
+        const books = bookService.getAllBooks(author, tür);
+        //bilgileri Service e gönderir
+        
 
         return res.status(200).json(books);
+        //oluşturuldu 
     }
 
     getBookById(req, res) {

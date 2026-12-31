@@ -4,10 +4,29 @@ class BookService {
 
     //constructor kullanmıyotuz çünkü dizi ve ıd yok
 
-    getAllBooks() {
+    
         //Bütün kitaplar - repo
+// getAllBooks() {
+//         return bookRepository.getAllBooks();
+//     }
+    //filtreme
+    getAllBooks(author, tür) {
 
-        return bookRepository.getAllBooks();
+        let books = bookRepository.getAllBooks();
+        //constla olmuyor çünkü filtreleme books değişkenine yeni dizi atamamız lazım 
+
+        if (typeof author === "string" && author.trim()) {
+
+            books = books.filter((book) =>
+                book.author.toLowerCase().includes(author.toLowerCase())
+            );
+        }
+        if(typeof tür === "string" && tür.trim()) {
+
+            books = books.filter((book) =>
+                typeof book.tür === "string" && book.tür.toLowerCase().includes(tür.toLowerCase()));
+        }
+        return books;
     }
 
     getBookById(id) {
@@ -18,17 +37,17 @@ class BookService {
 
     createBook(book) {
 
-        if (!book || typeof book.title !== "string" || typeof book.yazar !== "string") {
+        if (!book || typeof book.title !== "string" || typeof book.author !== "string") {
             return {error: "kitap başliği ve yazar yaziniz"};
         }
 
-        if (!book.title.trim() || !book.yazar.trim()) {
+        if (!book.title.trim() || !book.author.trim()) {
             return {error: "Kitap başliği ve yazar bos"};
         }
 
         const newBook = {
             title: book.title,
-            yazar: book.yazar,
+            author: book.author,
             tür: book.tür,
             isAvailable: true
         };
@@ -45,7 +64,7 @@ class BookService {
             return {error: "Gecersiz kitap verisi"};
         }
 
-        const allowedFields = ["title", "yazar", "tür", "isAvailable"];
+        const allowedFields = ["title", "author", "tür", "isAvailable"];
         const fields = Object.keys(changes);
 
         if (fields.length === 0) {
